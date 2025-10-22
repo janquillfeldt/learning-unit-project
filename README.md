@@ -1,5 +1,12 @@
 # Python, JavaScript & HTML Lerneinheit - Von Null bis Anwendungsbereit
 
+[![Python](https://img.shields.io/badge/Python-3.12%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-yellow?logo=javascript&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![HTML/CSS](https://img.shields.io/badge/HTML%2FCSS-5%2F3-orange?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![Flask](https://img.shields.io/badge/Flask-2.3%2B-black?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/janquillfeldt/learning-unit-project?style=social)](https://github.com/janquillfeldt/learning-unit-project)
+
 ## 📚 Übersicht
 Diese Lerneinheit führt Sie von absoluten Grundlagen bis zu praktischen Anwendungen in **Python, JavaScript** und HTML/CSS. Jede Lektion baut auf der vorherigen auf.
 
