@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python & HTML Lerneinheit</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>🌐 Python & HTML Lerneinheit</h1>
+        <p>Von absoluten Grundlagen bis zu responsiven Webseiten</p>
+        <nav>
+            <ul>
+                <li><a href="#grundlagen">HTML Grundlagen</a></li>
+                <li><a href="#styling">CSS Styling</a></li>
+                <li><a href="#responsive">Responsive Design</a></li>
+                <li><a href="exercises/practice.html">Übungsaufgaben</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HTML Grundlagen Sektion -->
+        <section id="grundlagen" class="lesson-section">
+            <h2>📚 Level 1: HTML Grundlagen</h2>
+            <p>Lernen Sie die Grundbausteine des Webs kennen!</p>
+            
+            <div class="lesson-grid">
+                <div class="lesson-card">
+                    <h3>🏗️ HTML Struktur</h3>
+                    <p>Verstehen Sie, wie HTML-Dokumente aufgebaut sind</p>
+                    <ul>
+                        <li>&lt;!DOCTYPE html&gt;</li>
+                        <li>&lt;html&gt;, &lt;head&gt;, &lt;body&gt;</li>
+                        <li>Meta-Tags und Title</li>
+                    </ul>
+                </div>
+                
+                <div class="lesson-card">
+                    <h3>📝 Wichtige Tags</h3>
+                    <p>Die häufigsten HTML-Elemente</p>
+                    <ul>
+                        <li>Überschriften: &lt;h1&gt; bis &lt;h6&gt;</li>
+                        <li>Absätze: &lt;p&gt;</li>
+                        <li>Links: &lt;a href=""&gt;</li>
+                        <li>Bilder: &lt;img src=""&gt;</li>
+                    </ul>
+                </div>
+                
+                <div class="lesson-card">
+                    <h3>📋 Listen und Tabellen</h3>
+                    <p>Strukturierte Inhalte erstellen</p>
+                    <ul>
+                        <li>Ungeordnete Listen: &lt;ul&gt;, &lt;li&gt;</li>
+                        <li>Geordnete Listen: &lt;ol&gt;, &lt;li&gt;</li>
+                        <li>Tabellen: &lt;table&gt;, &lt;tr&gt;, &lt;td&gt;</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CSS Styling Sektion -->
+        <section id="styling" class="lesson-section">
+            <h2>🎨 Level 2: CSS Styling</h2>
+            <p>Verleihen Sie Ihren Webseiten Stil und Design!</p>
+            
+            <div class="lesson-grid">
+                <div class="lesson-card">
+                    <h3>🎯 CSS Selektoren</h3>
+                    <p>Gezielt Elemente ansprechen</p>
+                    <ul>
+                        <li>Element-Selektoren: <code>h1 { }</code></li>
+                        <li>Klassen-Selektoren: <code>.class { }</code></li>
+                        <li>ID-Selektoren: <code>#id { }</code></li>
+                    </ul>
+                </div>
+                
+                <div class="lesson-card">
+                    <h3>🌈 Farben und Schriften</h3>
+                    <p>Visuelle Gestaltung</p>
+                    <ul>
+                        <li>Farben: color, background-color</li>
+                        <li>Schriften: font-family, font-size</li>
+                        <li>Text-Styling: bold, italic, underline</li>
+                    </ul>
+                </div>
+                
+                <div class="lesson-card">
+                    <h3>📦 Box Model</h3>
+                    <p>Layout und Abstände verstehen</p>
+                    <ul>
+                        <li>Margin: Außenabstand</li>
+                        <li>Padding: Innenabstand</li>
+                        <li>Border: Rahmen</li>
+                        <li>Width/Height: Größe</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Responsive Design Sektion -->
+        <section id="responsive" class="lesson-section">
+            <h2>📱 Level 3: Responsive Design</h2>
+            <p>Webseiten für alle Geräte optimieren!</p>
+            
+            <div class="lesson-grid">
+                <div class="lesson-card">
+                    <h3>🧩 Flexbox Layout</h3>
+                    <p>Flexible Layouts erstellen</p>
+                    <ul>
+                        <li>display: flex</li>
+                        <li>justify-content</li>
+                        <li>align-items</li>
+                        <li>flex-direction</li>
+                    </ul>
+                </div>
+                
+                <div class="lesson-card">
+                    <h3>🏗️ CSS Grid</h3>
+                    <p>Komplexe Layouts mit Grid</p>
+                    <ul>
+                        <li>display: grid</li>
+                        <li>grid-template-columns</li>
+                        <li>grid-gap</li>
+                        <li>grid-area</li>
+                    </ul>
+                </div>
+                
+                <div class="lesson-card">
+                    <h3>📲 Media Queries</h3>
+                    <p>Responsive Breakpoints</p>
+                    <ul>
+                        <li>@media (max-width: 768px)</li>
+                        <li>Mobile-First Design</li>
+                        <li>Breakpoints: Mobile, Tablet, Desktop</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fortschritt Tracker -->
+        <section class="progress-section">
+            <h2>📈 Ihr Lernfortschritt</h2>
+            <div class="progress-tracker">
+                <div class="progress-item">
+                    <span class="progress-level">Level 1</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="0"></div>
+                    </div>
+                    <span class="progress-text">HTML Grundlagen</span>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-level">Level 2</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="0"></div>
+                    </div>
+                    <span class="progress-text">CSS Styling</span>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-level">Level 3</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="0"></div>
+                    </div>
+                    <span class="progress-text">Responsive Design</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Start -->
+        <section class="quickstart-section">
+            <h2>🚀 Schnellstart</h2>
+            <div class="quickstart-grid">
+                <div class="quickstart-card">
+                    <h3>🐍 Python Übungen</h3>
+                    <p>Starten Sie mit Python-Grundlagen</p>
+                    <div class="code-example">
+                        <code>cd src/python/exercises<br>python practice.py</code>
+                    </div>
+                    <a href="../python/exercises/practice.py" class="btn btn-primary">Python starten</a>
+                </div>
+                
+                <div class="quickstart-card">
+                    <h3>🌐 HTML Übungen</h3>
+                    <p>Erstellen Sie Ihre erste Webseite</p>
+                    <div class="code-example">
+                        <code>Öffnen Sie exercises/practice.html<br>im Browser</code>
+                    </div>
+                    <a href="exercises/practice.html" class="btn btn-secondary">HTML starten</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Python & HTML Lerneinheit. Viel Erfolg beim Lernen! 🎉</p>
+        <div class="footer-links">
+            <a href="#grundlagen">HTML Grundlagen</a>
+            <a href="#styling">CSS Styling</a>
+            <a href="#responsive">Responsive Design</a>
+            <a href="exercises/practice.html">Übungen</a>
+        </div>
+    </footer>
+
+    <script>
+        // Einfache Fortschritts-Animation (wird später durch echte Daten ersetzt)
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            
+            // Simuliere einen kleinen Fortschritt für Demo-Zwecke
+            setTimeout(() => {
+                progressBars[0].style.width = '25%'; // HTML Grundlagen
+                progressBars[1].style.width = '10%'; // CSS Styling  
+                progressBars[2].style.width = '0%';  // Responsive Design
+            }, 1000);
+        });
+
+        // Smooth Scrolling für Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+            <h2>About This Project</h2>
+            <p>This project is designed to help you learn Python and HTML through interactive exercises and resources.</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Learning Unit Project</p>
+    </footer>
+</body>
+</html>

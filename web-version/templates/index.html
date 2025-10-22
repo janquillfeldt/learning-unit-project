@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python & HTML Lerneinheit - Web Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .language-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .tab-btn.active {
+            background: white;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .exercise-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #3498db;
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .exercise-card.completed {
+            border-left-color: #2ecc71;
+            background: linear-gradient(135deg, #f8fff8 0%, #e8f5e8 100%);
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .difficulty {
+            font-size: 1.1rem;
+            padding: 0.3rem 0.8rem;
+            background: #f39c12;
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .exercise-description {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn.completed {
+            background: #2ecc71;
+        }
+        
+        .btn.completed:hover {
+            background: #27ae60;
+        }
+        
+        .progress-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+            height: 100%;
+            width: 0%;
+            transition: width 1s ease;
+            border-radius: 10px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .level-section {
+            margin-bottom: 3rem;
+        }
+        
+        .level-header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .level-1 { border-left: 5px solid #2ecc71; }
+        .level-2 { border-left: 5px solid #f39c12; }
+        .level-3 { border-left: 5px solid #e74c3c; }
+        
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .material-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #9b59b6;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .material-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .material-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .material-time {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .material-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .exercise-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .exercise-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Python, 🟨 JavaScript & 🌐 HTML/CSS Lerneinheit</h1>
+            <p class="subtitle">Web-Interface - Interaktive Programmierübungen & Lernmaterialien</p>
+            
+            <div class="language-tabs">
+                <button class="tab-btn active" data-lang="materials">📚 Lernmaterialien</button>
+                <button class="tab-btn" data-lang="python">🐍 Python</button>
+                <button class="tab-btn" data-lang="javascript">🟨 JavaScript</button>
+                <button class="tab-btn" data-lang="html-css">🌐 HTML/CSS</button>
+            </div>
+        </header>
+        
+        <div class="progress-section">
+            <h2>📈 Ihr Lernfortschritt</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="completedCount">0</div>
+                    <div>Abgeschlossen</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCount">{{ python_exercises|length + javascript_exercises|length + html_css_exercises|length }}</div>
+                    <div>Gesamt</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="progressPercent">0%</div>
+                    <div>Fortschritt</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lernmaterialien -->
+        <div id="materials-exercises" class="lang-content">
+            <div class="level-section">
+                <div class="level-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h2>📚 Lernmaterialien - Grundlagen-Guides</h2>
+                    <p>Lesen Sie die Theorie, bevor Sie mit den Übungen beginnen!</p>
+                </div>
+                
+                <div class="materials-grid">
+                    {% for key, material in learning_materials.items() %}
+                    <div class="material-card">
+                        <div class="material-icon">{{ material.icon }}</div>
+                        <div class="material-title">{{ material.title }}</div>
+                        <div class="material-time">⏱️ Lesezeit: {{ material.reading_time }}</div>
+                        <div class="material-description">{{ material.description }}</div>
+                        <a href="/learning/{{ key }}" class="btn">
+                            📖 Jetzt lernen
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="exercise-card" style="border-left-color: #9b59b6; margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">💡 Empfohlener Lernpfad für Anfänger</h3>
+                    <ol style="margin-left: 2rem; line-height: 2;">
+                        <li><strong>Python Grundlagen</strong> lesen (45 Min) → Python Übungen Level 1</li>
+                        <li><strong>JavaScript Grundlagen</strong> lesen (45 Min) → JavaScript Übungen Level 1</li>
+                        <li><strong>HTML/CSS Grundlagen</strong> lesen (50 Min) → HTML/CSS Übungen Level 1</li>
+                        <li>Fortgeschrittene Übungen (Level 2+3) → Eigene Projekte!</li>
+                    </ol>
+                    <p style="margin-top: 1rem; color: #7f8c8d;">
+                        📊 <strong>Gesamtzeit:</strong> ~15-20 Stunden für alle Grundlagen
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Python Übungen -->
+        <div id="python-exercises" class="lang-content" style="display: none;">
+            <div class="level-section">
+                <div class="level-header level-1">
+                    <h2>🐍 Python - Level 1: Absolute Grundlagen</h2>
+                    <p>Keine Vorkenntnisse erforderlich</p>
+                </div>
+                
+                <div class="exercise-grid">
+                    {% for exercise in python_exercises %}
+                        {% if exercise.level == 1 %}
+                        <div class="exercise-card" data-exercise-id="{{ exercise.id }}">
+                            <div class="exercise-header">
+                                <div class="exercise-title">{{ exercise.id }}: {{ exercise.title }}</div>
+                                <div class="difficulty">{{ exercise.difficulty }}</div>
+                            </div>
+                            <div class="exercise-description">{{ exercise.description }}</div>
+                            <a href="/exercise/{{ exercise.id }}" class="btn exercise-btn">
+                                Übung starten
+                            </a>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- JavaScript Übungen -->
+        <div id="javascript-exercises" class="lang-content" style="display: none;">
+            <div class="level-section">
+                <div class="level-header level-1">
+                    <h2>🟨 JavaScript - Level 1: Absolute Grundlagen</h2>
+                    <p>Keine Vorkenntnisse erforderlich</p>
+                </div>
+                
+                <div class="exercise-grid">
+                    {% for exercise in javascript_exercises %}
+                        {% if exercise.level == 1 %}
+                        <div class="exercise-card" data-exercise-id="{{ exercise.id }}">
+                            <div class="exercise-header">
+                                <div class="exercise-title">{{ exercise.title }}</div>
+                                <div class="difficulty">{{ exercise.difficulty }}</div>
+                            </div>
+                            <div class="exercise-description">{{ exercise.description }}</div>
+                            <a href="/exercise/{{ exercise.id }}" class="btn exercise-btn">
+                                Übung starten
+                            </a>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="level-section">
+                <div class="level-header level-2">
+                    <h2>🟨 JavaScript - Level 2: Kontrollstrukturen</h2>
+                    <p>Grundlagen sollten bekannt sein</p>
+                </div>
+                
+                <div class="exercise-grid">
+                    {% for exercise in javascript_exercises %}
+                        {% if exercise.level == 2 %}
+                        <div class="exercise-card" data-exercise-id="{{ exercise.id }}">
+                            <div class="exercise-header">
+                                <div class="exercise-title">{{ exercise.title }}</div>
+                                <div class="difficulty">{{ exercise.difficulty }}</div>
+                            </div>
+                            <div class="exercise-description">{{ exercise.description }}</div>
+                            <a href="/exercise/{{ exercise.id }}" class="btn exercise-btn">
+                                Übung starten
+                            </a>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- HTML/CSS Übungen -->
+        <div id="html-css-exercises" class="lang-content" style="display: none;">
+            <div class="level-section">
+                <div class="level-header level-1">
+                    <h2>🌐 HTML/CSS - Level 1: Grundlagen</h2>
+                    <p>Erste Schritte mit HTML & CSS</p>
+                </div>
+                
+                <div class="exercise-grid">
+                    {% for exercise in html_css_exercises %}
+                        {% if exercise.level == 1 %}
+                        <div class="exercise-card" data-exercise-id="{{ exercise.id }}">
+                            <div class="exercise-header">
+                                <div class="exercise-title">{{ exercise.title }}</div>
+                                <div class="difficulty">{{ exercise.difficulty }}</div>
+                            </div>
+                            <div class="exercise-description">{{ exercise.description }}</div>
+                            <a href="/exercise/{{ exercise.id }}" class="btn exercise-btn">
+                                Übung starten
+                            </a>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="level-section">
+                <div class="level-header level-2">
+                    <h2>🌐 HTML/CSS - Level 2: Fortgeschritten</h2>
+                    <p>CSS-Klassen, Flexbox & mehr</p>
+                </div>
+                
+                <div class="exercise-grid">
+                    {% for exercise in html_css_exercises %}
+                        {% if exercise.level == 2 %}
+                        <div class="exercise-card" data-exercise-id="{{ exercise.id }}">
+                            <div class="exercise-header">
+                                <div class="exercise-title">{{ exercise.title }}</div>
+                                <div class="difficulty">{{ exercise.difficulty }}</div>
+                            </div>
+                            <div class="exercise-description">{{ exercise.description }}</div>
+                            <a href="/exercise/{{ exercise.id }}" class="btn exercise-btn">
+                                Übung starten
+                            </a>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Tab-Wechsel zwischen Python und JavaScript
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Alle Tabs deaktivieren
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.lang-content').forEach(c => c.style.display = 'none');
+                
+                // Aktiven Tab aktivieren
+                btn.classList.add('active');
+                const lang = btn.dataset.lang;
+                document.getElementById(lang + '-exercises').style.display = 'block';
+            });
+        });
+        
+        // Fortschritt laden und anzeigen
+        function loadProgress() {
+            fetch('/api/progress')
+                .then(response => response.json())
+                .then(data => {
+                    const completed = data.completed || [];
+                    const total = data.total || 10;
+                    const percentage = Math.round((completed.length / total) * 100);
+                    
+                    // UI aktualisieren
+                    document.getElementById('completedCount').textContent = completed.length;
+                    document.getElementById('totalCount').textContent = total;
+                    document.getElementById('progressPercent').textContent = percentage + '%';
+                    document.getElementById('progressFill').style.width = percentage + '%';
+                    
+                    // Abgeschlossene Übungen markieren
+                    completed.forEach(exerciseId => {
+                        const card = document.querySelector(`[data-exercise-id="${exerciseId}"]`);
+                        if (card) {
+                            card.classList.add('completed');
+                            const btn = card.querySelector('.exercise-btn');
+                            btn.textContent = '✅ Abgeschlossen';
+                            btn.classList.add('completed');
+                        }
+                    });
+                })
+                .catch(error => console.error('Fehler beim Laden des Fortschritts:', error));
+        }
+        
+        // Fortschritt beim Laden der Seite aktualisieren
+        document.addEventListener('DOMContentLoaded', loadProgress);
+        
+        // Fortschritt alle 30 Sekunden aktualisieren
+        setInterval(loadProgress, 30000);
+    </script>
+</body>
+</html>

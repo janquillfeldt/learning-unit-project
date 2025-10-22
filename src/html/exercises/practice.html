@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML & CSS Übungsaufgaben</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        /* Spezielle Styles für die Übungsseite */
+        .exercise-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .exercise-level {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .exercise-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .exercise-title {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .difficulty {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .difficulty.easy { background: #2ecc71; color: white; }
+        .difficulty.medium { background: #f39c12; color: white; }
+        .difficulty.hard { background: #e74c3c; color: white; }
+        
+        .task-description {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 15px 0;
+        }
+        
+        .code-example {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .result-preview {
+            border: 2px dashed #bdc3c7;
+            padding: 20px;
+            margin: 15px 0;
+            background: #f9f9f9;
+            min-height: 100px;
+        }
+        
+        .hint-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-left: 4px solid #fdcb6e;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .exercise-solution {
+            background: #e8f5e8;
+            border: 1px solid #c3e6cb;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .btn-solution {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        
+        .btn-solution:hover {
+            background: #138496;
+        }
+        
+        .practice-area {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 15px 0;
+            min-height: 200px;
+            background: white;
+        }
+        
+        .navigation-bar {
+            position: sticky;
+            top: 0;
+            background: white;
+            border-bottom: 2px solid #3498db;
+            padding: 15px 0;
+            margin-bottom: 20px;
+            z-index: 100;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .nav-btn {
+            padding: 8px 15px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9em;
+            transition: background 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: #2980b9;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            display: none;
+        }
+        
+        .back-to-top:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="exercise-container">
+        <!-- Header -->
+        <header class="exercise-level">
+            <h1>🌐 HTML & CSS Übungsaufgaben</h1>
+            <p>Von HTML-Grundlagen bis zu responsiven Layouts</p>
+            <p><a href="../index.html" style="color: #ecf0f1; text-decoration: underline;">← Zurück zur Hauptseite</a></p>
+        </header>
+
+        <!-- Schnelle Navigation -->
+        <nav class="navigation-bar">
+            <div class="nav-buttons">
+                <a href="#level1" class="nav-btn">⭐ Level 1: HTML Grundlagen</a>
+                <a href="#level2" class="nav-btn">⭐⭐ Level 2: CSS Styling</a>
+                <a href="#level3" class="nav-btn">⭐⭐⭐ Level 3: Responsive Design</a>
+                <a href="#bonus" class="nav-btn">🚀 Bonus Projekte</a>
+            </div>
+        </nav>
+
+        <!-- LEVEL 1: HTML GRUNDLAGEN -->
+        <section id="level1" class="exercise-level">
+            <h2>⭐ Level 1: HTML Grundlagen</h2>
+            <p>Keine Vorkenntnisse erforderlich</p>
+        </section>
+
+        <!-- Übung 1.1: Erste HTML-Seite -->
+        <div class="exercise-card">
+            <h3 class="exercise-title">
+                Übung 1.1: Ihre erste HTML-Seite
+                <span class="difficulty easy">⭐ Sehr einfach</span>
+            </h3>
+            
+            <div class="task-description">
+                <h4>📝 Aufgabe:</h4>
+                <p>Erstellen Sie eine einfache HTML-Seite mit grundlegender Struktur:</p>
+                <ul>
+                    <li>DOCTYPE-Deklaration</li>
+                    <li>HTML-Tag mit Sprache</li>
+                    <li>Head-Bereich mit Titel</li>
+                    <li>Body mit einer Überschrift und einem Absatz</li>
+                </ul>
+            </div>
+            
+            <div class="code-example">
+&lt;!-- Ihr Code hier --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="de"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Ihre erste Seite&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Fügen Sie hier Ihren Inhalt ein --&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </div>
+            
+            <div class="hint-box">
+                💡 <strong>Tipp:</strong> Verwenden Sie &lt;h1&gt; für die Hauptüberschrift und &lt;p&gt; für Absätze.
+            </div>
+            
+            <button class="btn-solution" onclick="toggleSolution('solution1-1')">Lösung anzeigen</button>
+            <div id="solution1-1" class="exercise-solution">
+                <h4>✅ Musterlösung:</h4>
+                <div class="code-example">
+&lt;!DOCTYPE html&gt;
+&lt;html lang="de"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Meine erste HTML-Seite&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Willkommen auf meiner ersten Webseite!&lt;/h1&gt;
+    &lt;p&gt;Das ist mein erster Absatz in HTML. 
+       HTML steht für HyperText Markup Language.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+                </div>
+            </div>
+        </div>
+
+        <!-- Übung 1.2: Text-Formatierung -->
+        <div class="exercise-card">
+            <h3 class="exercise-title">
+                Übung 1.2: Text formatieren
+                <span class="difficulty easy">⭐ Sehr einfach</span>
+            </h3>
+            
+            <div class="task-description">
+                <h4>📝 Aufgabe:</h4>
+                <p>Formatieren Sie Text mit verschiedenen HTML-Tags:</p>
+                <ul>
+                    <li>Verschiedene Überschriftenebenen (h1-h6)</li>
+                    <li>Fetten und kursiven Text</li>
+                    <li>Wichtige und betonte Textstellen</li>
+                    <li>Zeilenumbrüche</li>
+                </ul>
+            </div>
+            
+            <div class="result-preview">
+                <h1>Hauptüberschrift</h1>
+                <h2>Unterüberschrift</h2>
+                <h3>Noch eine Ebene</h3>
+                <p>Das ist <strong>fetter Text</strong> und das ist <em>kursiver Text</em>.</p>
+                <p>Das ist <mark>markierter Text</mark> und das ist <u>unterstrichener Text</u>.</p>
+                <p>Erste Zeile<br>Zweite Zeile nach einem Zeilenumbruch</p>
+            </div>
+            
+            <div class="hint-box">
+                💡 <strong>Tipp:</strong> 
+                <code>&lt;strong&gt;</code> für wichtigen Text, 
+                <code>&lt;em&gt;</code> für betonten Text,
+                <code>&lt;br&gt;</code> für Zeilenumbrüche
+            </div>
+            
+            <button class="btn-solution" onclick="toggleSolution('solution1-2')">Lösung anzeigen</button>
+            <div id="solution1-2" class="exercise-solution">
+                <h4>✅ Musterlösung:</h4>
+                <div class="code-example">
+&lt;h1&gt;Hauptüberschrift&lt;/h1&gt;
+&lt;h2&gt;Unterüberschrift&lt;/h2&gt;
+&lt;h3&gt;Noch eine Ebene&lt;/h3&gt;
+&lt;p&gt;Das ist &lt;strong&gt;fetter Text&lt;/strong&gt; und das ist &lt;em&gt;kursiver Text&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;Das ist &lt;mark&gt;markierter Text&lt;/mark&gt; und das ist &lt;u&gt;unterstrichener Text&lt;/u&gt;.&lt;/p&gt;
+&lt;p&gt;Erste Zeile&lt;br&gt;Zweite Zeile nach einem Zeilenumbruch&lt;/p&gt;
+                </div>
+            </div>
+        </div>
+
+        <!-- Übung 1.3: Listen erstellen -->
+        <div class="exercise-card">
+            <h3 class="exercise-title">
+                Übung 1.3: Listen erstellen
+                <span class="difficulty easy">⭐ Einfach</span>
+            </h3>
+            
+            <div class="task-description">
+                <h4>📝 Aufgabe:</h4>
+                <p>Erstellen Sie verschiedene Arten von Listen:</p>
+                <ul>
+                    <li>Eine ungeordnete Liste (Aufzählungszeichen) mit Ihren Hobbys</li>
+                    <li>Eine geordnete Liste (Nummerierung) mit Schritten für ein Rezept</li>
+                    <li>Eine verschachtelte Liste</li>
+                </ul>
+            </div>
+            
+            <div class="result-preview">
+                <h3>Meine Hobbys:</h3>
+                <ul>
+                    <li>Programmieren</li>
+                    <li>Lesen</li>
+                    <li>Sport treiben</li>
+                    <li>Musik hören</li>
+                </ul>
+                
+                <h3>Pfannkuchen-Rezept:</h3>
+                <ol>
+                    <li>Mehl in eine Schüssel geben</li>
+                    <li>Milch hinzufügen</li>
+                    <li>Eier unterrühren</li>
+                    <li>In der Pfanne braten</li>
+                </ol>
+                
+                <h3>Programmiersprachen:</h3>
+                <ul>
+                    <li>Frontend
+                        <ul>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </li>
+                    <li>Backend
+                        <ul>
+                            <li>Python</li>
+                            <li>Java</li>
+                            <li>Node.js</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            
+            <button class="btn-solution" onclick="toggleSolution('solution1-3')">Lösung anzeigen</button>
+            <div id="solution1-3" class="exercise-solution">
+                <h4>✅ Musterlösung:</h4>
+                <div class="code-example">
+&lt;h3&gt;Meine Hobbys:&lt;/h3&gt;
+&lt;ul&gt;
+    &lt;li&gt;Programmieren&lt;/li&gt;
+    &lt;li&gt;Lesen&lt;/li&gt;
+    &lt;li&gt;Sport treiben&lt;/li&gt;
+    &lt;li&gt;Musik hören&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Pfannkuchen-Rezept:&lt;/h3&gt;
+&lt;ol&gt;
+    &lt;li&gt;Mehl in eine Schüssel geben&lt;/li&gt;
+    &lt;li&gt;Milch hinzufügen&lt;/li&gt;
+    &lt;li&gt;Eier unterrühren&lt;/li&gt;
+    &lt;li&gt;In der Pfanne braten&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3&gt;Programmiersprachen:&lt;/h3&gt;
+&lt;ul&gt;
+    &lt;li&gt;Frontend
+        &lt;ul&gt;
+            &lt;li&gt;HTML&lt;/li&gt;
+            &lt;li&gt;CSS&lt;/li&gt;
+            &lt;li&gt;JavaScript&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;Backend
+        &lt;ul&gt;
+            &lt;li&gt;Python&lt;/li&gt;
+            &lt;li&gt;Java&lt;/li&gt;
+            &lt;li&gt;Node.js&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;
+                </div>
+            </div>
+        </div>
+
+        <!-- Übung 1.4: Links und Bilder -->
+        <div class="exercise-card">
+            <h3 class="exercise-title">
+                Übung 1.4: Links und Bilder einfügen
+                <span class="difficulty easy">⭐ Einfach</span>
+            </h3>
+            
+            <div class="task-description">
+                <h4>📝 Aufgabe:</h4>
+                <p>Fügen Sie verschiedene Links und Bilder ein:</p>
+                <ul>
+                    <li>Ein Link zu einer anderen Webseite</li>
+                    <li>Ein Link zu einer anderen Sektion auf derselben Seite</li>
+                    <li>Ein E-Mail-Link</li>
+                    <li>Ein Bild mit alt-Text</li>
+                </ul>
+            </div>
+            
+            <div class="result-preview">
+                <p><a href="https://www.w3schools.com" target="_blank">Besuchen Sie W3Schools</a></p>
+                <p><a href="#level1">Zurück zu Level 1</a></p>
+                <p><a href="mailto:beispiel@email.com">E-Mail senden</a></p>
+                <img src="https://via.placeholder.com/300x200/3498db/ffffff?text=Beispielbild" 
+                     alt="Ein Beispielbild in blau" style="max-width: 100%; height: auto;">
+            </div>
+            
+            <div class="hint-box">
+                💡 <strong>Tipp:</strong> 
+                <code>target="_blank"</code> öffnet Links in einem neuen Tab.
+                Der <code>alt</code>-Text ist wichtig für Barrierefreiheit!
+            </div>
+            
+            <button class="btn-solution" onclick="toggleSolution('solution1-4')">Lösung anzeigen</button>
+            <div id="solution1-4" class="exercise-solution">
+                <h4>✅ Musterlösung:</h4>
+                <div class="code-example">
+&lt;!-- Externer Link --&gt;
+&lt;p&gt;&lt;a href="https://www.w3schools.com" target="_blank"&gt;Besuchen Sie W3Schools&lt;/a&gt;&lt;/p&gt;
+
+&lt;!-- Interner Link (Anchor) --&gt;
+&lt;p&gt;&lt;a href="#level1"&gt;Zurück zu Level 1&lt;/a&gt;&lt;/p&gt;
+
+&lt;!-- E-Mail Link --&gt;
+&lt;p&gt;&lt;a href="mailto:beispiel@email.com"&gt;E-Mail senden&lt;/a&gt;&lt;/p&gt;
+
+&lt;!-- Bild mit alt-Text --&gt;
+&lt;img src="pfad/zum/bild.jpg" 
+     alt="Beschreibung des Bildes" 
+     style="max-width: 100%; height: auto;"&gt;
+                </div>
+            </div>
+        </div>
+
+        <!-- LEVEL 2: CSS STYLING -->
+        <section id="level2" class="exercise-level">
+            <h2>⭐⭐ Level 2: CSS Styling</h2>
+            <p>HTML Grundlagen sollten bekannt sein</p>
+        </section>
+
+        <!-- Übung 2.1: CSS Grundlagen -->
+        <div class="exercise-card">
+            <h3 class="exercise-title">
+                Übung 2.1: CSS Grundlagen
+                <span class="difficulty medium">⭐⭐ Mittel</span>
+            </h3>
+            
+            <div class="task-description">
+                <h4>📝 Aufgabe:</h4>
+                <p>Stylen Sie eine HTML-Seite mit grundlegenden CSS-Eigenschaften:</p>
+                <ul>
+                    <li>Farben für Text und Hintergrund</li>
+                    <li>Verschiedene Schriftarten und -größen</li>
+                    <li>Abstände (margin, padding)</li>
+                    <li>Rahmen (border)</li>
+                </ul>
+            </div>
+            
+            <div class="code-example">
+&lt;!-- HTML --&gt;
+&lt;div class="styled-box"&gt;
+    &lt;h2&gt;Gestylte Überschrift&lt;/h2&gt;
+    &lt;p class="intro-text"&gt;Das ist ein gestylter Absatz.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- CSS --&gt;
+&lt;style&gt;
+.styled-box {
+    background-color: #f8f9fa;
+    border: 2px solid #007bff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.styled-box h2 {
+    color: #007bff;
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+}
+
+.intro-text {
+    color: #6c757d;
+    font-size: 16px;
+    line-height: 1.5;
+}
+&lt;/style&gt;
+            </div>
+            
+            <div class="result-preview">
+                <div style="background-color: #f8f9fa; border: 2px solid #007bff; border-radius: 10px; padding: 20px; margin: 20px 0;">
+                    <h2 style="color: #007bff; font-family: Arial, sans-serif; font-size: 24px;">Gestylte Überschrift</h2>
+                    <p style="color: #6c757d; font-size: 16px; line-height: 1.5;">Das ist ein gestylter Absatz.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Übung 2.2: CSS Selektoren -->
+        <div class="exercise-card">
+            <h3 class="exercise-title">
+                Übung 2.2: CSS Selektoren verstehen
+                <span class="difficulty medium">⭐⭐ Mittel</span>
+            </h3>
+            
+            <div class="task-description">
+                <h4>📝 Aufgabe:</h4>
+                <p>Verwenden Sie verschiedene CSS-Selektoren:</p>
+                <ul>
+                    <li>Element-Selektoren (h1, p, div)</li>
+                    <li>Klassen-Selektoren (.class)</li>
+                    <li>ID-Selektoren (#id)</li>
+                    <li>Pseudo-Selektoren (:hover, :first-child)</li>
+                </ul>
+            </div>
+            
+            <div class="result-preview">
+                <div style="padding: 20px;">
+                    <h3 style="color: #2c3e50;">Alle h3-Elemente sind dunkelblau</h3>
+                    <p style="background-color: #ecf0f1; padding: 10px;" 
+                       onmouseover="this.style.backgroundColor='#3498db'; this.style.color='white'" 
+                       onmouseout="this.style.backgroundColor='#ecf0f1'; this.style.color='black'">
+                       Fahren Sie mit der Maus über diesen Text (hover-Effekt)
+                    </p>
+                    <p style="color: #e74c3c; font-weight: bold;">Klasse "wichtig": roter, fetter Text</p>
+                    <p style="background-color: #2ecc71; color: white; padding: 10px; text-align: center;">
+                       ID "special": grüner Hintergrund, weißer Text, zentriert
+                    </p>
+                </div>
+            </div>
+            
+            <button class="btn-solution" onclick="toggleSolution('solution2-2')">Lösung anzeigen</button>
+            <div id="solution2-2" class="exercise-solution">
+                <h4>✅ Musterlösung:</h4>
+                <div class="code-example">
+&lt;!-- CSS --&gt;
+&lt;style&gt;
+/* Element-Selektor */
+h3 {
+    color: #2c3e50;
+}
+
+/* Alle p-Elemente */
+p {
+    background-color: #ecf0f1;
+    padding: 10px;
+}
+
+/* Hover-Effekt */
+p:hover {
+    background-color: #3498db;
+    color: white;
+    cursor: pointer;
+}
+
+/* Klassen-Selektor */
+.wichtig {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* ID-Selektor */
+#special {
+    background-color: #2ecc71;
+    color: white;
+    text-align: center;
+}
+&lt;/style&gt;
+
+&lt;!-- HTML --&gt;
+&lt;h3&gt;Alle h3-Elemente sind dunkelblau&lt;/h3&gt;
+&lt;p&gt;Fahren Sie mit der Maus über diesen Text&lt;/p&gt;
+&lt;p class="wichtig"&gt;Klasse "wichtig": roter, fetter Text&lt;/p&gt;
+&lt;p id="special"&gt;ID "special": grüner Hintergrund&lt;/p&gt;
+                </div>
+            </div>
+        </div>
+
+        <!-- LEVEL 3: RESPONSIVE DESIGN -->
+        <section id="level3" class="exercise-level">
+            <h2>⭐⭐⭐ Level 3: Responsive Design</h2>
+            <p>CSS Grundlagen sollten bekannt sein</p>
+        </section>
+
+        <!-- Übung 3.1: Flexbox Layout -->
+        <div class="exercise-card">
+            <h3 class="exercise-title">
+                Übung 3.1: Flexbox Layout
+                <span class="difficulty hard">⭐⭐⭐ Schwer</span>
+            </h3>
+            
+            <div class="task-description">
+                <h4>📝 Aufgabe:</h4>
+                <p>Erstellen Sie ein flexibles Layout mit Flexbox:</p>
+                <ul>
+                    <li>Ein Container mit drei gleichmäßig verteilten Boxen</li>
+                    <li>Vertikale und horizontale Zentrierung</li>
+                    <li>Responsive Anpassung der Boxen</li>
+                </ul>
+            </div>
+            
+            <div class="result-preview">
+                <div style="display: flex; justify-content: space-between; gap: 20px; margin: 20px 0;">
+                    <div style="flex: 1; background: #3498db; color: white; padding: 20px; text-align: center; border-radius: 5px;">
+                        Box 1
+                    </div>
+                    <div style="flex: 1; background: #2ecc71; color: white; padding: 20px; text-align: center; border-radius: 5px;">
+                        Box 2
+                    </div>
+                    <div style="flex: 1; background: #e74c3c; color: white; padding: 20px; text-align: center; border-radius: 5px;">
+                        Box 3
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-solution" onclick="toggleSolution('solution3-1')">Lösung anzeigen</button>
+            <div id="solution3-1" class="exercise-solution">
+                <h4>✅ Musterlösung:</h4>
+                <div class="code-example">
+&lt;!-- CSS --&gt;
+&lt;style&gt;
+.flex-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.flex-item {
+    flex: 1;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    border-radius: 5px;
+}
+
+.flex-item:nth-child(1) { background: #3498db; }
+.flex-item:nth-child(2) { background: #2ecc71; }
+.flex-item:nth-child(3) { background: #e74c3c; }
+
+/* Responsive: Stapeln auf kleinen Bildschirmen */
+@media (max-width: 768px) {
+    .flex-container {
+        flex-direction: column;
+    }
+}
+&lt;/style&gt;
+
+&lt;!-- HTML --&gt;
+&lt;div class="flex-container"&gt;
+    &lt;div class="flex-item"&gt;Box 1&lt;/div&gt;
+    &lt;div class="flex-item"&gt;Box 2&lt;/div&gt;
+    &lt;div class="flex-item"&gt;Box 3&lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </div>
+        </div>
+
+        <!-- Übung 3.2: CSS Grid -->
+        <div class="exercise-card">
+            <h3 class="exercise-title">
+                Übung 3.2: CSS Grid Layout
+                <span class="difficulty hard">⭐⭐⭐ Schwer</span>
+            </h3>
+            
+            <div class="task-description">
+                <h4>📝 Aufgabe:</h4>
+                <p>Erstellen Sie ein Grid-Layout für eine typische Webseite:</p>
+                <ul>
+                    <li>Header über die gesamte Breite</li>
+                    <li>Sidebar und Main-Content nebeneinander</li>
+                    <li>Footer über die gesamte Breite</li>
+                </ul>
+            </div>
+            
+            <div class="result-preview">
+                <div style="display: grid; grid-template-columns: 200px 1fr; grid-template-rows: auto 1fr auto; gap: 10px; min-height: 300px; border: 1px solid #ddd;">
+                    <div style="grid-column: 1 / -1; background: #34495e; color: white; padding: 15px;">Header</div>
+                    <div style="background: #95a5a6; color: white; padding: 15px;">Sidebar</div>
+                    <div style="background: #ecf0f1; padding: 15px;">Main Content</div>
+                    <div style="grid-column: 1 / -1; background: #2c3e50; color: white; padding: 15px;">Footer</div>
+                </div>
+            </div>
+            
+            <button class="btn-solution" onclick="toggleSolution('solution3-2')">Lösung anzeigen</button>
+            <div id="solution3-2" class="exercise-solution">
+                <h4>✅ Musterlösung:</h4>
+                <div class="code-example">
+&lt;!-- CSS --&gt;
+&lt;style&gt;
+.grid-container {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 
+        "header header"
+        "sidebar main"
+        "footer footer";
+    gap: 10px;
+    min-height: 100vh;
+}
+
+.header {
+    grid-area: header;
+    background: #34495e;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    background: #95a5a6;
+    color: white;
+    padding: 20px;
+}
+
+.main {
+    grid-area: main;
+    background: #ecf0f1;
+    padding: 20px;
+}
+
+.footer {
+    grid-area: footer;
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+}
+&lt;/style&gt;
+
+&lt;!-- HTML --&gt;
+&lt;div class="grid-container"&gt;
+    &lt;div class="header"&gt;Header&lt;/div&gt;
+    &lt;div class="sidebar"&gt;Sidebar&lt;/div&gt;
+    &lt;div class="main"&gt;Main Content&lt;/div&gt;
+    &lt;div class="footer"&gt;Footer&lt;/div&gt;
+&lt;/div&gt;
+                </div>
+            </div>
+        </div>
+
+        <!-- BONUS PROJEKTE -->
+        <section id="bonus" class="exercise-level">
+            <h2>🚀 Bonus: Komplette Projekte</h2>
+            <p>Kombinieren Sie alle gelernten Fähigkeiten</p>
+        </section>
+
+        <!-- Bonus-Projekt: Persönliche Webseite -->
+        <div class="exercise-card">
+            <h3 class="exercise-title">
+                Bonus-Projekt: Persönliche Webseite
+                <span class="difficulty hard">🚀 Projekt</span>
+            </h3>
+            
+            <div class="task-description">
+                <h4>📝 Aufgabe:</h4>
+                <p>Erstellen Sie eine vollständige persönliche Webseite:</p>
+                <ul>
+                    <li>Homepage mit Vorstellung</li>
+                    <li>Über mich Sektion</li>
+                    <li>Portfolio/Projekte</li>
+                    <li>Kontakt-Informationen</li>
+                    <li>Responsive Design</li>
+                    <li>Schöne Farbgestaltung</li>
+                </ul>
+            </div>
+            
+            <div class="success-box">
+                <h4>🎯 Lernziele dieses Projekts:</h4>
+                <ul>
+                    <li>✅ HTML-Struktur planen und umsetzen</li>
+                    <li>✅ CSS für ansprechendes Design</li>
+                    <li>✅ Responsive Design implementieren</li>
+                    <li>✅ Navigation zwischen Sektionen</li>
+                    <li>✅ Bilder und Medien einbinden</li>
+                </ul>
+            </div>
+            
+            <div class="hint-box">
+                💡 <strong>Tipps für das Projekt:</strong><br>
+                • Beginnen Sie mit der HTML-Struktur<br>
+                • Fügen Sie erst dann CSS hinzu<br>
+                • Testen Sie regelmäßig auf verschiedenen Bildschirmgrößen<br>
+                • Nutzen Sie Flexbox oder Grid für das Layout<br>
+                • Vergessen Sie nicht den alt-Text für Bilder!
+            </div>
+        </div>
+
+        <!-- Abschluss und nächste Schritte -->
+        <div class="exercise-card">
+            <h3 class="exercise-title">🎉 Herzlichen Glückwunsch!</h3>
+            
+            <div class="success-box">
+                <h4>Sie haben erfolgreich die HTML & CSS Grundlagen gemeistert!</h4>
+                <p>Sie können jetzt:</p>
+                <ul>
+                    <li>✅ Strukturierte HTML-Dokumente erstellen</li>
+                    <li>✅ Texte, Listen, Links und Bilder einfügen</li>
+                    <li>✅ CSS für ansprechendes Design verwenden</li>
+                    <li>✅ Flexible Layouts mit Flexbox und Grid erstellen</li>
+                    <li>✅ Responsive Webseiten für alle Geräte entwickeln</li>
+                </ul>
+            </div>
+            
+            <div class="hint-box">
+                🚀 <strong>Nächste Schritte:</strong><br>
+                • Lernen Sie JavaScript für Interaktivität<br>
+                • Erkunden Sie CSS-Frameworks wie Bootstrap<br>
+                • Probieren Sie moderne Tools wie CSS Variables<br>
+                • Erstellen Sie eigene Projekte und experimentieren Sie!
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="../index.html" class="nav-btn">← Zurück zur Hauptseite</a>
+                <a href="#top" class="nav-btn">↑ Nach oben</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
+
+    <script>
+        // Lösungen ein-/ausblenden
+        function toggleSolution(id) {
+            const solution = document.getElementById(id);
+            const button = solution.previousElementSibling;
+            
+            if (solution.style.display === 'none' || solution.style.display === '') {
+                solution.style.display = 'block';
+                button.textContent = 'Lösung verbergen';
+            } else {
+                solution.style.display = 'none';
+                button.textContent = 'Lösung anzeigen';
+            }
+        }
+
+        // Back to Top Button
+        window.onscroll = function() {
+            const backToTop = document.getElementById('backToTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTop.style.display = 'block';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        };
+
+        function scrollToTop() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+        // Smooth Scrolling für Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Progress Tracking (vereinfacht)
+        function markExerciseComplete(exerciseId) {
+            console.log('Übung abgeschlossen:', exerciseId);
+            // Hier könnte localStorage oder eine andere Persistierung implementiert werden
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python & HTML Lerneinheit - Web Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .exercise-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #3498db;
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .exercise-card.completed {
+            border-left-color: #2ecc71;
+            background: linear-gradient(135deg, #f8fff8 0%, #e8f5e8 100%);
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .difficulty {
+            font-size: 1.1rem;
+            padding: 0.3rem 0.8rem;
+            background: #f39c12;
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .exercise-description {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn.completed {
+            background: #2ecc71;
+        }
+        
+        .btn.completed:hover {
+            background: #27ae60;
+        }
+        
+        .progress-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+            height: 100%;
+            width: 0%;
+            transition: width 1s ease;
+            border-radius: 10px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .level-section {
+            margin-bottom: 3rem;
+        }
+        
+        .level-header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .level-1 { border-left: 5px solid #2ecc71; }
+        .level-2 { border-left: 5px solid #f39c12; }
+        .level-3 { border-left: 5px solid #e74c3c; }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .exercise-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .exercise-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Python & HTML Lerneinheit</h1>
+            <p class="subtitle">Web-Interface - Interaktive Programmierübungen</p>
+        </header>
+        
+        <div class="progress-section">
+            <h2>📈 Ihr Lernfortschritt</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="completedCount">0</div>
+                    <div>Abgeschlossen</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCount">{{ exercises|length }}</div>
+                    <div>Gesamt</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="progressPercent">0%</div>
+                    <div>Fortschritt</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="level-section">
+            <div class="level-header level-1">
+                <h2>⭐ Level 1: Absolute Grundlagen</h2>
+                <p>Keine Vorkenntnisse erforderlich</p>
+            </div>
+            
+            <div class="exercise-grid">
+                {% for exercise in exercises %}
+                    {% if exercise.level == 1 %}
+                    <div class="exercise-card" data-exercise-id="{{ exercise.id }}">
+                        <div class="exercise-header">
+                            <div class="exercise-title">{{ exercise.id }}: {{ exercise.title }}</div>
+                            <div class="difficulty">{{ exercise.difficulty }}</div>
+                        </div>
+                        <div class="exercise-description">{{ exercise.description }}</div>
+                        <a href="/exercise/{{ exercise.id }}" class="btn exercise-btn">
+                            Übung starten
+                        </a>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="level-section">
+            <div class="level-header level-2">
+                <h2>⭐⭐ Level 2: Kontrollstrukturen</h2>
+                <p>HTML Grundlagen sollten bekannt sein</p>
+            </div>
+            
+            <div class="exercise-grid">
+                {% for exercise in exercises %}
+                    {% if exercise.level == 2 %}
+                    <div class="exercise-card" data-exercise-id="{{ exercise.id }}">
+                        <div class="exercise-header">
+                            <div class="exercise-title">{{ exercise.id }}: {{ exercise.title }}</div>
+                            <div class="difficulty">{{ exercise.difficulty }}</div>
+                        </div>
+                        <div class="exercise-description">{{ exercise.description }}</div>
+                        <a href="/exercise/{{ exercise.id }}" class="btn exercise-btn">
+                            Übung starten
+                        </a>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="level-section">
+            <div class="level-header level-3">
+                <h2>⭐⭐⭐ Level 3: Funktionen & Fortgeschrittenes</h2>
+                <p>Mittelschwer</p>
+            </div>
+            
+            <div class="exercise-grid">
+                {% for exercise in exercises %}
+                    {% if exercise.level == 3 %}
+                    <div class="exercise-card" data-exercise-id="{{ exercise.id }}">
+                        <div class="exercise-header">
+                            <div class="exercise-title">{{ exercise.id }}: {{ exercise.title }}</div>
+                            <div class="difficulty">{{ exercise.difficulty }}</div>
+                        </div>
+                        <div class="exercise-description">{{ exercise.description }}</div>
+                        <a href="/exercise/{{ exercise.id }}" class="btn exercise-btn">
+                            Übung starten
+                        </a>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Fortschritt laden und anzeigen
+        function loadProgress() {
+            fetch('/api/progress')
+                .then(response => response.json())
+                .then(data => {
+                    const completed = data.completed || [];
+                    const total = data.total || {{ exercises|length }};
+                    const percentage = Math.round((completed.length / total) * 100);
+                    
+                    // UI aktualisieren
+                    document.getElementById('completedCount').textContent = completed.length;
+                    document.getElementById('totalCount').textContent = total;
+                    document.getElementById('progressPercent').textContent = percentage + '%';
+                    document.getElementById('progressFill').style.width = percentage + '%';
+                    
+                    // Abgeschlossene Übungen markieren
+                    completed.forEach(exerciseId => {
+                        const card = document.querySelector(`[data-exercise-id="${exerciseId}"]`);
+                        if (card) {
+                            card.classList.add('completed');
+                            const btn = card.querySelector('.exercise-btn');
+                            btn.textContent = '✅ Abgeschlossen';
+                            btn.classList.add('completed');
+                        }
+                    });
+                })
+                .catch(error => console.error('Fehler beim Laden des Fortschritts:', error));
+        }
+        
+        // Fortschritt beim Laden der Seite aktualisieren
+        document.addEventListener('DOMContentLoaded', loadProgress);
+        
+        // Fortschritt alle 30 Sekunden aktualisieren
+        setInterval(loadProgress, 30000);
+    </script>
+</body>
+</html>
